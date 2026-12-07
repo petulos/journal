@@ -1,0 +1,34 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Trade {
+  id               String   @id @default(cuid())
+  symbol           String
+  direction        String
+  session          String
+  setup            String
+  entryDate        DateTime
+  exitDate         DateTime
+  entryPrice       Float
+  exitPrice        Float
+  stopLoss         Float
+  takeProfit       Float
+  quantity         Float
+  pnlNet           Float
+  rMultiple        Float
+  rating           Int
+  notes            String   @default("")
+  screenshotBefore String?
+  screenshotAfter  String?
+  createdAt        DateTime @default(now())
+
+  @@index([entryDate])
+  @@index([symbol])
+  @@index([setup])
+}
