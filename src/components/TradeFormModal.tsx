@@ -673,16 +673,18 @@ export function TradeFormModal({
                 </div>
 
                 {value ? (
-                  <div className="overflow-hidden rounded-lg border border-slate-800 bg-slate-900">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={value}
-                      alt={label}
-                      className="h-36 w-full object-cover"
-                    />
+                  <div className="space-y-2">
+                    <div className="overflow-hidden rounded-lg border border-slate-800 bg-slate-900">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={value}
+                        alt={label}
+                        className="h-36 w-full object-contain"
+                      />
+                    </div>
                   </div>
                 ) : (
-                  <label className="flex h-36 cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed border-slate-700 bg-slate-900/40 text-center transition hover:border-emerald-500/60 hover:bg-slate-900/80">
+                  <label className="flex h-28 cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed border-slate-700 bg-slate-900/40 text-center transition hover:border-emerald-500/60 hover:bg-slate-900/80">
                     {uploadingSlot === slot ? (
                       <>
                         <Loader2 className="h-6 w-6 animate-spin text-emerald-400" />
@@ -692,8 +694,8 @@ export function TradeFormModal({
                       </>
                     ) : (
                       <>
-                        <ImagePlus className="h-6 w-6 text-slate-400" />
-                        <span className="mt-2 text-xs font-medium text-slate-300">
+                        <ImagePlus className="h-5 w-5 text-slate-400" />
+                        <span className="mt-1.5 text-xs font-medium text-slate-300">
                           Vybrat obrázek z disku
                         </span>
                         <span className="mt-0.5 text-[11px] text-slate-500">
@@ -710,6 +712,24 @@ export function TradeFormModal({
                     />
                   </label>
                 )}
+
+                <div className="mt-2.5">
+                  <input
+                    type="url"
+                    value={value ?? ""}
+                    onChange={(e) => {
+                      const nextVal = e.target.value;
+                      setForm((prev) => ({
+                        ...prev,
+                        ...(slot === "before"
+                          ? { screenshotBefore: nextVal.trim() ? nextVal : null }
+                          : { screenshotAfter: nextVal.trim() ? nextVal : null }),
+                      }));
+                    }}
+                    placeholder="Nebo vlož odkaz na obrázek (https://...)"
+                    className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white placeholder:text-slate-500 outline-none transition focus:border-emerald-500"
+                  />
+                </div>
               </div>
             ))}
           </div>

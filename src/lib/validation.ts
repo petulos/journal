@@ -48,11 +48,25 @@ function sanitizeScreenshotPath(value: unknown): string | null {
     return null;
   }
   const trimmed = value.trim();
-  if (!trimmed.startsWith("/uploads/screenshots/")) {
-    throw new Error("Neplatná cesta ke screenshotu.");
+
+  if (trimmed.startsWith("/uploads/screenshots/")) {
+    return trimmed;
   }
-  return trimmed;
+
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+      return parsed.toString();
+    }
+  } catch {
+    // Neplatná URL
+  }
+
+  throw new Error(
+    "Neplatný odkaz na obrázek. Zadej platnou URL (https://...) nebo cestu /uploads/screenshots/."
+  );
 }
+
 
 /**
  * Validates and normalizes incoming trade creation/update payloads.
